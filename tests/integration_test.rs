@@ -11,7 +11,7 @@ fn parses_numeric() {
 #[test]
 fn parses_symbolic() {
     assert_eq!(parse_mode("u+x", 0o644).unwrap() & 0o100, 0o100);
-    assert_eq!(parse_mode("go-w", 0o666).unwrap() & 0o222, 0);
+    assert_eq!(parse_mode("go-w", 0o666).unwrap() & 0o022, 0);
 }
 
 #[test]

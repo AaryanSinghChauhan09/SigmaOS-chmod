@@ -10,8 +10,7 @@ use std::path::Path;
 /// Parse symbolic or numeric mode spec against `current` mode.
 pub fn parse_mode(spec: &str, current: u32) -> io::Result<u32> {
     if !spec.is_empty() && spec.chars().all(|c| c.is_ascii_digit()) {
-        return spec
-            .parse::<u32>()
+        return u32::from_str_radix(spec, 8)
             .map_err(|_| io::Error::new(io::ErrorKind::InvalidInput, "bad mode"));
     }
     let mut mode = current & 0o7777;
