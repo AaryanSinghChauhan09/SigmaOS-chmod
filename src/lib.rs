@@ -965,21 +965,20 @@ The following directory is part of the cycle:\n  "
     let _ = std::io::stderr().write_all(&m);
 }
 
-/// preserve-root warnings (ROOT_DEV_INO_WARN).
-fn preserve_root_warn(path: &[u8]) {
-    let mut m = Vec::new();
-    if path == b"/" {
-        m.extend_from_slice(b"it is dangerous to operate recursively on ");
-        m.extend_from_slice(&quoteaf(path));
-        m.push(b'\n');
-    } else {
-        m.extend_from_slice(b"it is dangerous to operate recursively on ");
-        m.extend_from_slice(&quoteaf(path));
+/// preserve-root warnings (ROOT_DEV_INO_WARN) — error(0,0,...) so
+/// the program name prefixes both lines.
+fn preserve_root_warn(prog: &[u8], path: &[u8]) {
+    let mut m = prog.to_vec();
+    m.extend_from_slice(b": it is dangerous to operate recursively on ");
+    m.extend_from_slice(&quoteaf(path));
+    if path != b"/" {
         m.extend_from_slice(b" (same as ");
         m.extend_from_slice(&quoteaf(b"/"));
-        m.extend_from_slice(b")\n");
+        m.push(b')');
     }
-    m.extend_from_slice(b"use --no-preserve-root to override this failsafe\n");
+    m.push(b'\n');
+    m.extend_from_slice(&prog);
+    m.extend_from_slice(b": use --no-preserve-root to override this failsafe\n");
     let _ = std::io::stderr().write_all(&m);
 }
 
@@ -1028,7 +1027,7 @@ impl<'a> Walker<'a> {
         // ROOT_DEV_INO_CHECK: preserve-root failsafe.
         if let Some((rd, ri)) = self.o.root_dev_ino {
             if st.dev() == rd && st.ino() == ri {
-                preserve_root_warn(path);
+                preserve_root_warn(self.prog, path);
                 return (false, false); // FTS_SKIP + consumed DP + return false
             }
         }
