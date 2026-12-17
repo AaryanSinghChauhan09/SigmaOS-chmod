@@ -34,3 +34,7 @@ cargo fmt --check
   diagnostics, diagnose_surprises for -w-style modes.
 - Differential contract: stdout/stderr/exit + resulting tree modes
   byte-identical to GNU chmod 9.4.
+
+## Repository Skill
+
+- Read `.agents/skills/sigmaos-chmod-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
