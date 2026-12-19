@@ -1,6 +1,6 @@
 ---
 name: sigmaos-chmod-maintenance
-description: Maintain SigmaOS-chmod (system): chmod — change file mode bits
+description: "Maintain SigmaOS-chmod (system): chmod — change file mode bits"
 ---
 
 # SigmaOS-chmod Maintenance & Parity Skill
