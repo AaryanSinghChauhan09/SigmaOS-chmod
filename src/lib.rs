@@ -977,7 +977,7 @@ fn preserve_root_warn(prog: &[u8], path: &[u8]) {
         m.push(b')');
     }
     m.push(b'\n');
-    m.extend_from_slice(&prog);
+    m.extend_from_slice(prog);
     m.extend_from_slice(b": use --no-preserve-root to override this failsafe\n");
     let _ = std::io::stderr().write_all(&m);
 }
