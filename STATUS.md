@@ -15,7 +15,7 @@
 
 ## Contract
 
-- Provides:  chmod
+- Provides:  `chmod`
 depends_on = 
 
 maturity
