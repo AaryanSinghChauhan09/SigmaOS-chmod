@@ -4,7 +4,7 @@ version = "0.1.0"
 edition = "2021"
 rust-version = "1.75"
 authors = ["SigmaOS Contributors"]
-description = "SigmaOS chmod — change file mode bits"
+description = "chmod — change file mode bits"
 license = "GPL-3.0-or-later"
 publish = false
 
