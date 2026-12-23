@@ -41,6 +41,22 @@ next_milestone = Maintained
 See `AGENTS.md` — it is the authoritative rule set (build/test gates, no-unsafe, AAA tests,
 GPL-3.0-or-later, SigmaOS identity, no upstream references, fail-fast, secure defaults).
 
+## Debian-Track Readiness (Debian/Mint-style stability)
+
+`sigmaos-chmod` manages file permissions used by Debian-track packages:
+
+- [ ] Signed `.deb` publish into `trixie-sigmaos` via `SigmaOS-pkgs-deb/scripts/publish-deb.sh` (maintainer GPG key `SIGMAOS_DEB_SIGN_KEY` from CI secrets).
+- [ ] Repo served over HTTPS at `SIGMAOS_DEB_REPO_URL`; referenced when building the Debian live image.
+- [ ] Installed-system verification on clean trixie: `apt install sigmaos-chmod`; `piuparts` install/upgrade and `autopkgtest` smoke green in CI.
+- [ ] chmod modes byte-identical to Debian `coreutils` chmod on trixie (symbolic/octal modes, --reference, -R, exit codes).
+
+## Maintenance & R&D (Debian-like stability)
+
+- Track Debian `coreutils` stable releases and backport safe permission-mode semantics compatible with SigmaOS identity.
+- Maintain a compatibility matrix: every chmod flag/mode vs. Debian reference behavior, with exit-code fidelity notes.
+- Regression watch: run chmod tests on every Debian point release in CI; record results in `wiki/Regression-matrix.md`.
+- Research: reproducible mode-setting output for deterministic package file-permission fixtures.
+
 <!-- sigmaos-whats-next:begin -->
 
 ## What's next
