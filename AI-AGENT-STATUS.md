@@ -7,11 +7,11 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 ## Current working status
 
 - **Component:** SigmaOS-chmod
-- **Description:** chmod — change file mode bits
+- **Description:** Change file mode bits
 - **Implementation:** Rust — 3 source file(s), ~2012 LOC + 1 shell script(s), ~4 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 1
-- **Last commit:** docs: sync STATUS/CHANGELOG from repo state (2026-12-23)
+- **Last commit:** docs: strip name-prefix from component description (2026-12-23)
 - **Working tree:** clean
 
 ## Connection status
