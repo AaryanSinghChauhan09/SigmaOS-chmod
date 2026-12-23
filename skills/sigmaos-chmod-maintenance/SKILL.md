@@ -13,7 +13,7 @@ Use this skill whenever modifying `SigmaOS-chmod` code, tests, manifests, or doc
 |-------|-------|
 | **Name** | `SigmaOS-chmod` |
 | **Kebab** | `chmod` |
-| **Description** | chmod — change file mode bits |
+| **Description** | Change file mode bits |
 | **Version** | 0.1.0 |
 | **Kind** | component |
 | **Category** | Utilities |

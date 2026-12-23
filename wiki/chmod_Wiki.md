@@ -1,6 +1,6 @@
 # SigmaOS-chmod Component Wiki
 
-chmod — change file mode bits
+Change file mode bits
 
 ## Overview
 

@@ -1,6 +1,6 @@
 # SigmaOS-chmod
 
-- **Description:** chmod — change file mode bits
+- **Description:** Change file mode bits
 - **Language:** rust · **Maturity:** Implemented
 - **Implementation:** Rust crate — 2 source file(s), ~1795 non-empty LOC
 - **Tests:** `tests/` present

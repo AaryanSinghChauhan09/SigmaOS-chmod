@@ -1,10 +1,10 @@
 # SigmaOS-chmod
 
-chmod — change file mode bits
+Change file mode bits
 
 ## Overview
 
-`SigmaOS-chmod` — chmod — change file mode bits. It follows the fleet-wide
+`SigmaOS-chmod` — Change file mode bits. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 

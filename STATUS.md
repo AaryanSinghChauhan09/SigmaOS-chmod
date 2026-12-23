@@ -3,7 +3,7 @@
 ## Component
 
 - **Name:** SigmaOS-chmod
-- **Description:** chmod — change file mode bits
+- **Description:** Change file mode bits
 - **Manifest:** `COMPONENT.toml`
 - **Agent rules:** `AGENTS.md`
 

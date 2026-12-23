@@ -4,7 +4,7 @@ tier = 2
 stability = "stable"
 language = "rust"
 license = "GPL-3.0-or-later"
-description = "chmod — change file mode bits"
+description = "Change file mode bits"
 upstream = []
 
 [contract]
